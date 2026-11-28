@@ -2079,75 +2079,61 @@ html[data-age='ok'] .agegate {
   color: var(--muted-light);
 }
 
-/* ---------- Hero : bande de réassurance ---------- */
-
-.hero__trust {
-  position: relative;
-  z-index: 2;
-  background: rgba(34, 8, 15, 0.72);
-  backdrop-filter: blur(6px);
-  border-top: 1px solid rgba(201, 165, 90, 0.35);
-}
-.hero__trust-list {
-  list-style: none;
-  margin-block: 0;
-  padding-block: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 32px;
-  font-size: var(--step--1);
-  color: var(--parchment);
-}
-.hero__trust-list li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.hero__trust-list svg {
-  flex: none;
-  color: var(--gold);
-}
-.hero__trust .opennow {
-  margin: 0;
-  color: var(--parchment);
-}
-.hero__trust .opennow--open {
-  color: #9bd0ae;
-}
-@media (max-width: 560px) {
-  .hero__trust-list {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-}
-
 /* ---------- Accueil : cérémonies et événements ---------- */
+/* Même langage que « La cave » : une liste à filets, sans cartes. */
 
 .events {
   background: var(--paper);
+}
+.events__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .events__inner {
+    grid-template-columns: 1fr;
+  }
+}
+.events__intro {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+}
+@media (max-width: 900px) {
+  .events__intro {
+    position: static;
+  }
+}
+.events__intro .shead {
+  margin-bottom: 1.5rem;
+}
+.events__intro .shead p {
+  max-width: 40ch;
 }
 .events__list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 16px;
+  border-top: 1px solid var(--line);
 }
 .events__item {
-  padding: 24px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-top: 2px solid var(--gold);
-  border-radius: var(--r-surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
 }
 .events__item h3 {
-  font-size: var(--step-2);
-  margin-bottom: 8px;
+  flex: none;
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.1;
 }
 .events__item p {
+  flex: 1 1 14rem;
   margin: 0;
   color: var(--muted);
   font-size: var(--step--1);
@@ -2157,5 +2143,4 @@ html[data-age='ok'] .agegate {
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 24px;
-  margin-top: clamp(1.5rem, 4vw, 2.5rem);
 }

@@ -44,7 +44,7 @@ export function AgeGate({ shopName }: { shopName: string }) {
 
   const accept = () => {
     const secure = location.protocol === 'https:' ? '; secure' : ''
-    document.cookie = `age_ok=1; path=/; max-age=${60 * 60 * 24 * 30}; samesite=lax${secure}`
+    document.cookie = `age_ok=1; path=/; samesite=lax${secure}`
     document.documentElement.dataset.age = 'ok'
     setOpen(false)
   }

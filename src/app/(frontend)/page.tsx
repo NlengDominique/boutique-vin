@@ -1,8 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { asMedia, getCategories, getProducts, getSettings, imageUrl } from '@/lib/data'
-import { jsonLd, shopTimezone, siteUrl } from '@/lib/site'
-import { OpenNow } from '@/components/OpenNow'
+import { jsonLd, siteUrl } from '@/lib/site'
 import { phoneList } from '@/lib/phone'
 import { waLink } from '@/lib/whatsapp'
 import { WhatsAppIcon } from '@/components/WhatsAppIcon'
@@ -19,9 +18,6 @@ export default async function Home() {
   const photo = asMedia(s.heroImage)
   // Photo d'origine (redimensionnée à 1800 px) : les formats « card » et « large » ajoutent des marges crème.
   const photoSrc = imageUrl(photo)
-  // Première phrase des conditions de livraison saisies dans l'admin (ex. « Livraison le jour même… »).
-  const delivery =
-    s.deliveryNote?.split(/(?<=[.!])\s/)[0]?.replace(/\.$/, '').trim() || 'Livraison à domicile'
   const phones = phoneList(s.phones)
   const events = (s.events ?? []).filter((e) => e.name)
   const showEvents = s.eventsEnabled !== false && events.length > 0
@@ -77,41 +73,6 @@ export default async function Home() {
               </a>
             </div>
           </div>
-        </div>
-        <div className="hero__trust">
-          <ul className="wrap hero__trust-list" aria-label="Nos engagements">
-            <li>
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span>{delivery}</span>
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span>Paiement à la livraison</span>
-            </li>
-            {s.hours?.length ? (
-              <li>
-                <OpenNow hours={s.hours} timeZone={shopTimezone()} />
-              </li>
-            ) : null}
-          </ul>
         </div>
       </section>
 
@@ -182,11 +143,32 @@ export default async function Home() {
 
       {showEvents ? (
         <section className="section events" aria-labelledby="events-title">
-          <div className="wrap">
-            <header className="shead">
-              <h2 id="events-title">{s.eventsTitle || 'Vos cérémonies, notre cave'}</h2>
-              {s.eventsIntro ? <p>{s.eventsIntro}</p> : null}
-            </header>
+          <div className="wrap events__inner">
+            <div className="events__intro">
+              <header className="shead">
+                <h2 id="events-title">{s.eventsTitle || 'Vos cérémonies, notre cave'}</h2>
+                {s.eventsIntro ? <p>{s.eventsIntro}</p> : null}
+              </header>
+              <div className="events__actions">
+                <a
+                  className="btn btn--wa"
+                  href={waLink(
+                    s.whatsapp,
+                    'Bonjour, j’organise une cérémonie et je souhaite des conseils et un devis pour les boissons.\n\nType d’événement : \nNombre d’invités : \nDate : \nLieu de livraison : ',
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon />
+                  {s.eventsCta || 'Demander un devis sur WhatsApp'}
+                </a>
+                {phones[0] ? (
+                  <a className="link" href={phones[0].href}>
+                    ou appelez le {phones[0].display}
+                  </a>
+                ) : null}
+              </div>
+            </div>
             <ul className="events__list">
               {events.map((e) => (
                 <li key={e.id} className="events__item">
@@ -195,25 +177,6 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
-            <div className="events__actions">
-              <a
-                className="btn btn--wa"
-                href={waLink(
-                  s.whatsapp,
-                  'Bonjour, j’organise une cérémonie et je souhaite des conseils et un devis pour les boissons.\n\nType d’événement : \nNombre d’invités : \nDate : \nLieu de livraison : ',
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon />
-                {s.eventsCta || 'Demander un devis sur WhatsApp'}
-              </a>
-              {phones[0] ? (
-                <a className="link" href={phones[0].href}>
-                  ou appelez le {phones[0].display}
-                </a>
-              ) : null}
-            </div>
           </div>
         </section>
       ) : null}
