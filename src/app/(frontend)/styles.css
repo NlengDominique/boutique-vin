@@ -1365,8 +1365,7 @@ p {
 .contact__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 960px;
+  gap: 24px;
 }
 @media (max-width: 700px) {
   .contact__grid {
@@ -1453,8 +1452,8 @@ p {
 }
 .site-footer__grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1fr;
-  gap: 2.5rem;
+  grid-template-columns: 1.1fr 0.7fr 1.6fr 1fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
   padding-bottom: 3rem;
 }
 @media (max-width: 900px) {
@@ -1503,6 +1502,7 @@ p {
   gap: 0.5rem;
   color: var(--gold-2);
 }
+
 .site-footer .hours li {
   max-width: 18rem;
 }
@@ -1511,7 +1511,11 @@ p {
   margin: 1rem 0 0;
   padding: 0;
   display: grid;
-  gap: 0.125rem;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.125rem 1.5rem;
+}
+.fcontact__wide {
+  grid-column: 1 / -1;
 }
 .fcontact a {
   display: inline-flex;
@@ -1770,8 +1774,7 @@ p {
   color: var(--muted);
 }
 .map {
-  margin-top: 16px;
-  max-width: 960px;
+  margin-top: 24px;
 }
 .map__frame {
   display: block;
@@ -2143,4 +2146,37 @@ html[data-age='ok'] .agegate {
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 24px;
+}
+
+/* ---------- Contact : ancres, appels, carte large ---------- */
+
+.ccard {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.ccard--wide {
+  grid-column: 1 / -1;
+}
+.ccard__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.ccard__lines li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.ccard__lines span {
+  color: var(--muted);
+}
+.ccard__lines a {
+  font-weight: 600;
+}
+.fcontact a {
+  overflow-wrap: anywhere;
 }

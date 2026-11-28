@@ -10,7 +10,6 @@ type Search = Promise<{
   tri?: string
   pmin?: string
   pmax?: string
-  origine?: string
   page?: string
 }>
 
@@ -47,7 +46,6 @@ export async function generateMetadata({
     sp.tri ||
     sp.pmin ||
     sp.pmax ||
-    sp.origine ||
     (sp.page && sp.page !== '1')
   )
   return {
@@ -69,14 +67,8 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
   const sort: Sort = sp.tri && sp.tri in SORTS ? (sp.tri as Sort) : 'nom'
   const pmin = num(sp.pmin)
   const pmax = num(sp.pmax)
-  const origins = [...new Set(all.map((p) => p.origin).filter(Boolean) as string[])].sort((a, b) =>
-    a.localeCompare(b, 'fr'),
-  )
-  const origin = sp.origine && origins.includes(sp.origine) ? sp.origine : undefined
-
   let products = all.filter(
     (p) =>
-      (!origin || p.origin === origin) &&
       (pmin === undefined || refPrice(p) >= pmin) &&
       (pmax === undefined || refPrice(p) <= pmax),
   )
@@ -99,7 +91,6 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
     tri: sort === 'nom' ? undefined : sort,
     pmin: pmin?.toString(),
     pmax: pmax?.toString(),
-    origine: origin,
     page: undefined as string | undefined,
   }
   const keep = (extra: Partial<typeof state>) => {
@@ -108,7 +99,7 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
     const s = p.toString()
     return s ? `/vins?${s}` : '/vins'
   }
-  const refined = !!(sort !== 'nom' || pmin !== undefined || pmax !== undefined || origin)
+  const refined = !!(sort !== 'nom' || pmin !== undefined || pmax !== undefined)
 
   const title = current?.name ?? 'La cave'
   const lead = current?.description ?? 'Vins, champagnes et liqueurs de la boutique'
@@ -143,7 +134,7 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
               name="q"
               type="search"
               defaultValue={query}
-              placeholder="Nom, région ou cépage"
+              placeholder="Nom du produit"
             />
             <button className="btn btn--gold search__btn" type="submit">
               <svg
@@ -209,19 +200,6 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
               ))}
             </select>
           </label>
-          {origins.length > 1 ? (
-            <label className="refine__field">
-              <span>Origine</span>
-              <select name="origine" defaultValue={origin ?? ''}>
-                <option value="">Toutes</option>
-                {origins.map((o) => (
-                  <option key={o} value={o}>
-                    {o}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : null}
           <label className="refine__field refine__field--price">
             <span>Prix min. (FCFA)</span>
             <input
@@ -255,7 +233,6 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
                   tri: undefined,
                   pmin: undefined,
                   pmax: undefined,
-                  origine: undefined,
                 })}
               >
                 Réinitialiser

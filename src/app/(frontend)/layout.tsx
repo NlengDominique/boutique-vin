@@ -118,7 +118,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               <p className="pre">{s.address}</p>
               <ul className="fcontact">
                 {s.mapUrl ? (
-                  <li>
+                  <li className="fcontact__wide">
                     <a href={s.mapUrl} target="_blank" rel="noopener noreferrer">
                       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                         <path
@@ -156,7 +156,23 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                     </a>
                   </li>
                 ))}
-                <li>
+                {s.email ? (
+                  <li className="fcontact__wide">
+                    <a href={`mailto:${s.email}`}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M3 6h18v12H3zM3 7l9 7 9-7"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      {s.email}
+                    </a>
+                  </li>
+                ) : null}
+                <li className="fcontact__wide">
                   <a
                     className="flink-wa"
                     href={waLink(s.whatsapp)}
