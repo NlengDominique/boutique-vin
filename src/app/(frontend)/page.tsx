@@ -65,7 +65,7 @@ export default async function Home() {
                 Découvrir la cave
               </Link>
               <a
-                className="btn btn--ghost-light btn--hero-wa"
+                className="btn btn--wa"
                 href={waLink(s.whatsapp, 'Bonjour, ')}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -208,12 +208,13 @@ p {
   border-color: var(--gold-2);
   background: rgba(227, 203, 143, 0.08);
 }
+/* Vert WhatsApp reconnaissable, texte nuit : 9,5:1 de contraste, et il ressort sur le bordeaux comme sur le papier. */
 .btn--wa {
-  background: #1f3b2c;
-  color: var(--paper);
+  background: #25d366;
+  color: var(--night);
 }
 .btn--wa:hover {
-  background: #17301f;
+  background: #3ee07d;
 }
 .btn--wa-outline {
   border-color: var(--line);
@@ -324,14 +325,14 @@ p {
   height: 40px;
   padding: 0 16px;
   border-radius: var(--r-control);
-  background: #1f3b2c;
-  color: var(--paper);
+  background: #25d366;
+  color: var(--night);
   font: 600 0.875rem var(--sans);
   text-decoration: none;
   transition: background-color 0.15s;
 }
 .wabtn:hover {
-  background: #2a4d3a;
+  background: #3ee07d;
 }
 .iconbtn {
   display: grid;
@@ -489,15 +490,6 @@ p {
 .hero--photo .hero__title,
 .hero--photo .hero__lead {
   text-shadow: 0 1px 14px rgba(20, 4, 9, 0.55);
-}
-.btn--hero-wa {
-  background: rgba(34, 8, 15, 0.55);
-  backdrop-filter: blur(4px);
-  color: var(--paper);
-  border-color: rgba(227, 203, 143, 0.7);
-}
-.btn--hero-wa:hover {
-  background: rgba(34, 8, 15, 0.75);
 }
 .hero__inner {
   position: relative;
@@ -1657,11 +1649,11 @@ p {
     transform 0.2s var(--ease);
 }
 .wa-float {
-  background: #1f3b2c;
-  color: #fff;
+  background: #25d366;
+  color: var(--night);
 }
 .wa-float:hover {
-  background: #2a4d3a;
+  background: #3ee07d;
   transform: translateY(-2px);
 }
 .call-float {
