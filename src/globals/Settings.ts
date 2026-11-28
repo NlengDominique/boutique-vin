@@ -1,0 +1,148 @@
+import type { GlobalConfig } from 'payload'
+
+export const Settings: GlobalConfig = {
+  slug: 'settings',
+  label: 'Infos de la boutique',
+  admin: {
+    meta: { keywords: 'Infos de la boutique' },
+    group: 'Réglages',
+    hideAPIURL: true,
+  },
+  access: { read: () => true },
+  fields: [
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Boutique',
+          fields: [
+            {
+              name: 'shopName',
+              label: 'Nom de la boutique',
+              type: 'text',
+              required: true,
+              defaultValue: 'Wine Bourgeois Time',
+            },
+            {
+              name: 'tagline',
+              label: 'Phrase d’accroche',
+              type: 'text',
+              defaultValue: 'Vins, champagnes et liqueurs à Douala',
+            },
+            {
+              name: 'intro',
+              label: 'Présentation (accueil)',
+              type: 'textarea',
+              defaultValue:
+                'Grands vins, champagnes et liqueurs choisis un à un. Vous choisissez ici, vous commandez sur WhatsApp, vous payez à la livraison.',
+            },
+            {
+              name: 'heroImage',
+              label: 'Photo de la boutique (accueil)',
+              type: 'upload',
+              relationTo: 'media',
+              admin: {
+                description:
+                  'Grande photo en haut de l’accueil : rayons, vitrine ou comptoir. Format paysage, au moins 1600 px de large. Sans photo, l’accueil affiche le titre seul.',
+              },
+            },
+          ],
+        },
+        {
+          label: 'Contact',
+          fields: [
+            {
+              name: 'whatsapp',
+              label: 'Numéro WhatsApp des commandes',
+              type: 'text',
+              required: true,
+              defaultValue: '237698203241',
+              admin: { description: 'Format international sans + ni espaces. Ex. 237690123456' },
+              validate: (v: string | null | undefined) =>
+                !v || /^\d{8,15}$/.test(v)
+                  ? true
+                  : 'Chiffres uniquement, avec l’indicatif pays (ex. 237690123456).',
+            },
+            {
+              name: 'phone',
+              label: 'Téléphone affiché',
+              type: 'text',
+              defaultValue: '+237 6 98 20 32 41',
+            },
+            { name: 'email', label: 'E-mail', type: 'email' },
+            {
+              name: 'address',
+              label: 'Adresse',
+              type: 'textarea',
+              defaultValue: 'Adresse de la boutique\nDouala, Cameroun',
+            },
+            { name: 'mapUrl', label: 'Lien Google Maps', type: 'text' },
+            {
+              name: 'hours',
+              label: 'Horaires',
+              type: 'array',
+              labels: { singular: 'Ligne', plural: 'Lignes' },
+              defaultValue: [
+                { days: 'Lundi – samedi', time: '9 h – 21 h' },
+                { days: 'Dimanche', time: '14 h – 20 h' },
+              ],
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'days', label: 'Jours', type: 'text', required: true },
+                    { name: 'time', label: 'Heures', type: 'text', required: true },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Livraison',
+          fields: [
+            {
+              name: 'delivery',
+              label: 'Zones et frais',
+              type: 'array',
+              labels: { singular: 'Zone', plural: 'Zones' },
+              defaultValue: [
+                { zone: 'Centre-ville', fee: 'Offerte dès 2 cartons' },
+                { zone: 'Autres quartiers', fee: 'À partir de 1 500 FCFA' },
+              ],
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'zone', label: 'Zone', type: 'text', required: true },
+                    { name: 'fee', label: 'Frais / délai', type: 'text', required: true },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'deliveryNote',
+              label: 'Conditions',
+              type: 'textarea',
+              defaultValue:
+                'Livraison le jour même pour toute commande confirmée avant 17 h. Paiement en espèces ou Mobile Money à la réception.',
+            },
+          ],
+        },
+        {
+          label: 'Mentions légales',
+          fields: [
+            {
+              name: 'legalOwner',
+              label: 'Raison sociale',
+              type: 'text',
+              defaultValue: 'ETS FREIND’S',
+            },
+            { name: 'legalId', label: 'RCCM / NIU', type: 'text' },
+            { name: 'legalExtra', label: 'Texte complémentaire', type: 'textarea' },
+          ],
+        },
+      ],
+    },
+  ],
+}

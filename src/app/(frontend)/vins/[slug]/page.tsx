@@ -1,0 +1,83 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { asCategory, asMedia, getProduct, getSettings, imageUrl } from '@/lib/data'
+import type { Media } from '@/payload-types'
+import { Gallery } from '@/components/Gallery'
+import { OrderPanel } from '@/components/OrderPanel'
+
+type Params = Promise<{ slug: string }>
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { slug } = await params
+  const p = await getProduct(slug)
+  if (!p) return { title: 'Produit introuvable' }
+  const img = imageUrl(asMedia(p.images?.[0]), 'large')
+  return {
+    title: [p.name, p.vintage].filter(Boolean).join(' '),
+    description: p.description?.slice(0, 160),
+    openGraph: img ? { images: [img] } : undefined,
+  }
+}
+
+export default async function ProductPage({ params }: { params: Params }) {
+  const { slug } = await params
+  const [p, s] = await Promise.all([getProduct(slug), getSettings()])
+  if (!p) notFound()
+
+  const category = asCategory(p.category)
+  const images = (p.images ?? []).map(asMedia).filter(Boolean) as Media[]
+  const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ?? ''
+  const details = [
+    ['Origine', p.origin],
+    ['Millésime', p.vintage],
+    ['Contenance', p.volume],
+    ['Degré', p.abv ? `${String(p.abv).replace('.', ',')} % vol.` : null],
+  ].filter(([, v]) => v) as [string, string][]
+
+  return (
+    <div className="product-page">
+      <div className="wrap product">
+        <nav className="crumbs" aria-label="Fil d’Ariane">
+          <Link href="/vins">La cave</Link>
+          {category ? (
+            <>
+              <span aria-hidden="true">/</span>
+              <Link href={`/vins?categorie=${category.slug}`}>{category.name}</Link>
+            </>
+          ) : null}
+        </nav>
+
+        <div className="product__grid">
+          <Gallery images={images} alt={p.name} soldOut={p.availability === 'sold_out'} />
+
+          <div className="product__info">
+            <h1 className="product__title">
+              {p.name}
+              {p.vintage ? <span className="product__vintage">{p.vintage}</span> : null}
+            </h1>
+
+            {details.length ? (
+              <dl className="specs">
+                {details.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+
+            {p.description ? <p className="product__desc">{p.description}</p> : null}
+
+            <OrderPanel
+              product={p}
+              whatsapp={s.whatsapp}
+              url={site ? `${site}/vins/${p.slug}` : ''}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
