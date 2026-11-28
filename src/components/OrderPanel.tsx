@@ -13,14 +13,12 @@ import { QtyStepper } from './QtyStepper'
 export function OrderPanel({
   product,
   whatsapp,
-  url,
 }: {
   product: Pick<
     Product,
     'slug' | 'name' | 'vintage' | 'sale' | 'price' | 'caseUnits' | 'casePrice' | 'availability'
   >
   whatsapp: string
-  url: string
 }) {
   const id = useId()
   const list = offers(product)
@@ -31,7 +29,7 @@ export function OrderPanel({
   const availability = product.availability ?? 'in_stock'
   const href = waLink(
     whatsapp,
-    orderMessage({ productName: product.name, vintage: product.vintage, offer, url, qty }),
+    orderMessage({ productName: product.name, vintage: product.vintage, offer, qty }),
   )
 
   const add = () => {

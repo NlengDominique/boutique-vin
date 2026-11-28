@@ -103,7 +103,7 @@ export default async function ProductPage({ params }: { params: Params }) {
 
             {p.description ? <p className="product__desc">{p.description}</p> : null}
 
-            <OrderPanel product={p} whatsapp={s.whatsapp} url={`${site}/vins/${p.slug}`} />
+            <OrderPanel product={p} whatsapp={s.whatsapp} />
           </div>
         </div>
       </div>

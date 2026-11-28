@@ -10,7 +10,6 @@ export function orderMessage(opts: {
   productName: string
   vintage?: string | null
   offer?: Offer
-  url?: string
   qty?: number
 }): string {
   const name = [opts.productName, opts.vintage].filter(Boolean).join(' ')
@@ -18,7 +17,6 @@ export function orderMessage(opts: {
     ? `${name} — ${opts.offer.label.toLowerCase()} — ${fcfa(opts.offer.price)}`
     : name
   const lines = ['Bonjour, je souhaite commander :', '', line]
-  if (opts.url) lines.push(opts.url)
   lines.push('', opts.qty ? `Quantité : ${opts.qty}` : 'Quantité : ')
   return lines.join('\n')
 }
