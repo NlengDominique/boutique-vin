@@ -1892,6 +1892,15 @@ html[data-age='ok'] .agegate {
   display: grid;
   gap: 8px;
 }
+/* Icône et texte centrés ensemble, sur une seule ligne ; l'icône ne rétrécit pas. */
+.order__actions .btn {
+  gap: 0.6rem;
+  padding-inline: 1rem;
+  text-align: center;
+}
+.order__actions .btn svg {
+  flex: none;
+}
 .order__live {
   margin: 8px 0 0;
   min-height: 1.6em;

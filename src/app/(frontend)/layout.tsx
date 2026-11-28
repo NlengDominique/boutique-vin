@@ -34,10 +34,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: s.intro ?? undefined,
     openGraph: {
       siteName: s.shopName,
-      locale: 'fr_FR',
+      locale: 'fr_CM',
       type: 'website',
       images: ['/brand/og.png'],
     },
+    twitter: { card: 'summary_large_image' },
     icons: { icon: '/icon.png', apple: '/apple-icon.png' },
   }
 }

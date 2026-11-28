@@ -108,7 +108,7 @@ export function OrderPanel({
         </button>
         <a className="btn btn--wa btn--block" href={href} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon />
-          Commander ce produit sur WhatsApp
+          <span>Commander sur WhatsApp</span>
         </a>
       </div>
       <p className="order__live" role="status">

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { asCategory, asMedia, getProduct, getProducts, getSettings, imageUrl } from '@/lib/data'
 import { jsonLd, siteUrl } from '@/lib/site'
-import { offers } from '@/lib/format'
+import { fcfa, offers } from '@/lib/format'
 import { ProductCard } from '@/components/ProductCard'
 import type { Media } from '@/payload-types'
 import { Gallery } from '@/components/Gallery'
@@ -16,11 +16,31 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const p = await getProduct(slug)
   if (!p) return { title: 'Produit introuvable' }
   const img = imageUrl(asMedia(p.images?.[0]), 'large')
+  const title = [p.name, p.vintage].filter(Boolean).join(' ')
+  const cat = asCategory(p.category)?.name
+  const from = offers(p)[0]
+  // Sans description saisie, on fabrique une phrase unique plutôt que de répéter celle de l'accueil.
+  const description =
+    p.description?.replace(/\s+/g, ' ').trim().slice(0, 160) ||
+    [
+      `${title}${cat ? ` : ${cat.toLowerCase()}` : ''} en vente à Douala.`,
+      from ? `${fcfa(from.price)}.` : '',
+      'Livraison et paiement à la réception.',
+    ]
+      .filter(Boolean)
+      .join(' ')
   return {
-    title: [p.name, p.vintage].filter(Boolean).join(' '),
-    description: p.description?.slice(0, 160),
+    title,
+    description,
     alternates: { canonical: `/vins/${p.slug}` },
-    openGraph: img ? { images: [img] } : undefined,
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      url: `/vins/${p.slug}`,
+      images: img ? [img] : undefined,
+    },
+    twitter: { card: 'summary_large_image' },
   }
 }
 
@@ -46,7 +66,9 @@ export default async function ProductPage({ params }: { params: Params }) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: [p.name, p.vintage].filter(Boolean).join(' '),
-    description: p.description || undefined,
+    description:
+      p.description ||
+      `${[p.name, p.vintage].filter(Boolean).join(' ')}${category ? ` (${category.name})` : ''}`,
     sku: p.slug,
     category: category?.name,
     image: images.map((m) => `${site}${imageUrl(m, 'large') ?? ''}`),

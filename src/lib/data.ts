@@ -53,15 +53,6 @@ async function queryProducts(
   const and: Where[] = [{ active: { equals: true } }]
   if (opts.category) and.push({ category: { equals: opts.category } })
   if (opts.featured) and.push({ featured: { equals: true } })
-  if (opts.q) {
-    and.push({
-      or: [
-        { name: { like: opts.q } },
-        { origin: { like: opts.q } },
-        { description: { like: opts.q } },
-      ],
-    })
-  }
   const { docs } = await p.find({
     collection: 'products',
     where: { and },
@@ -72,14 +63,38 @@ async function queryProducts(
   return docs as Product[]
 }
 
+/** Minuscules et sans accents : « Médoc », « medoc » et « MÉDOC » deviennent identiques. */
+export function fold(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/œ/gi, 'oe')
+    .replace(/æ/gi, 'ae')
+    .toLowerCase()
+}
+
+/** Tous les mots saisis doivent figurer dans le nom, l'origine ou la description. */
+function matches(p: Product, q: string): boolean {
+  const hay = fold([p.name, p.origin, p.description].filter(Boolean).join(' '))
+  return fold(q)
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((w) => hay.includes(w))
+}
+
 const cachedProducts = unstable_cache(queryProducts, ['products'], {
   tags: ['catalog'],
   revalidate: TTL,
 })
 
-/** Les recherches libres ne sont pas mises en cache (clés illimitées) ; le reste l'est. */
-export function getProducts(opts: Parameters<typeof queryProducts>[0] = {}) {
-  return opts.q ? queryProducts(opts) : cachedProducts(opts)
+/**
+ * La recherche se fait ici plutôt que dans la base : Postgres distingue « é » de « e ».
+ * On filtre donc la liste en cache (sans clé de cache par saisie).
+ */
+export async function getProducts(opts: Parameters<typeof queryProducts>[0] = {}) {
+  const { q, ...rest } = opts
+  const list = await cachedProducts(rest)
+  return q ? list.filter((p) => matches(p, q)) : list
 }
 
 const loadProduct = unstable_cache(
