@@ -456,12 +456,13 @@ p {
   overflow: hidden;
   background: var(--night);
   color: var(--parchment);
-  min-height: min(72vh, 640px);
+  min-height: min(66vh, 580px);
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
 }
 .hero--photo {
-  min-height: min(88vh, 820px);
+  min-height: min(78vh, 720px);
 }
 /* Photo de la boutique : plein cadre, assombrie à gauche pour le texte */
 .hero__photo {
@@ -501,8 +502,9 @@ p {
 .hero__inner {
   position: relative;
   z-index: 2;
-  padding-block: 96px;
+  padding-block: 80px;
   width: 100%;
+  margin-block: auto;
 }
 .hero__copy {
   max-width: 36rem;
@@ -513,8 +515,8 @@ p {
   }
   /* Mobile : la photo occupe le haut, le texte se pose sur un dégradé en bas. */
   .hero--photo {
-    min-height: min(80svh, 620px);
-    align-items: flex-end;
+    min-height: min(78svh, 600px);
+    justify-content: flex-end;
   }
   .hero--photo::before {
     background: linear-gradient(
@@ -2025,4 +2027,48 @@ html[data-age='ok'] .agegate {
 }
 .site-footer .opennow--closed {
   color: var(--muted-light);
+}
+
+/* ---------- Hero : bande de réassurance ---------- */
+
+.hero__trust {
+  position: relative;
+  z-index: 2;
+  background: rgba(34, 8, 15, 0.72);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(201, 165, 90, 0.35);
+}
+.hero__trust-list {
+  list-style: none;
+  margin-block: 0;
+  padding-block: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  font-size: var(--step--1);
+  color: var(--parchment);
+}
+.hero__trust-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero__trust-list svg {
+  flex: none;
+  color: var(--gold);
+}
+.hero__trust .opennow {
+  margin: 0;
+  color: var(--parchment);
+}
+.hero__trust .opennow--open {
+  color: #9bd0ae;
+}
+@media (max-width: 560px) {
+  .hero__trust-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
 }

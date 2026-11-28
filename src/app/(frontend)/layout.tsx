@@ -7,22 +7,20 @@ import '@fontsource-variable/karla/wght.css'
 import './styles.css'
 import { getSettings } from '@/lib/data'
 import { waLink } from '@/lib/whatsapp'
-import { shopTimezone, siteUrl } from '@/lib/site'
+import { siteUrl } from '@/lib/site'
 import { AgeGate } from '@/components/AgeGate'
 import { WhatsAppIcon } from '@/components/WhatsAppIcon'
 import { MobileMenu } from '@/components/MobileMenu'
 import { Wordmark } from '@/components/Wordmark'
 import { RevealObserver } from '@/components/RevealObserver'
 import { CartLink } from '@/components/CartLink'
-import { OpenNow } from '@/components/OpenNow'
 import { WhatsAppFloat } from '@/components/WhatsAppFloat'
+import React from 'react'
 
-// Les pages sont rendues à la demande (la base n'est pas jointe au build) ; les lectures de
-// données sont, elles, mises en cache et invalidées par l'administration (voir lib/data.ts).
+
 export const dynamic = 'force-dynamic'
 
-// Pose `data-age="ok"` avant le premier affichage si l'âge est déjà confirmé : pas de flash.
-const AGE_SCRIPT = `try{if(/(?:^|;\\s*)age_ok=1/.test(document.cookie))document.documentElement.dataset.age='ok'}catch(e){}`
+const AGE_SCRIPT = String.raw`try{if(/(?:^|;\s*)age_ok=1/.test(document.cookie))document.documentElement.dataset.age='ok'}catch(e){}`
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings()
@@ -52,7 +50,7 @@ const links = [
   { href: '/contact', label: 'Contact' },
 ]
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const s = await getSettings()
 
   return (

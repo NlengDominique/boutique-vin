@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { asMedia, getCategories, getProducts, getSettings, imageUrl } from '@/lib/data'
-import { jsonLd, siteUrl } from '@/lib/site'
+import { jsonLd, shopTimezone, siteUrl } from '@/lib/site'
+import { OpenNow } from '@/components/OpenNow'
 import { waLink } from '@/lib/whatsapp'
 import { WhatsAppIcon } from '@/components/WhatsAppIcon'
 import { ProductCard } from '@/components/ProductCard'
@@ -17,6 +18,9 @@ export default async function Home() {
   const photo = asMedia(s.heroImage)
   // Photo d'origine (redimensionnée à 1800 px) : les formats « card » et « large » ajoutent des marges crème.
   const photoSrc = imageUrl(photo)
+  // Première phrase des conditions de livraison saisies dans l'admin (ex. « Livraison le jour même… »).
+  const delivery =
+    s.deliveryNote?.split(/(?<=[.!])\s/)[0]?.replace(/\.$/, '').trim() || 'Livraison à domicile'
   const store = {
     '@context': 'https://schema.org',
     '@type': 'LiquorStore',
@@ -69,6 +73,41 @@ export default async function Home() {
               </a>
             </div>
           </div>
+        </div>
+        <div className="hero__trust">
+          <ul className="wrap hero__trust-list" aria-label="Nos engagements">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>{delivery}</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Paiement à la livraison</span>
+            </li>
+            {s.hours?.length ? (
+              <li>
+                <OpenNow hours={s.hours} timeZone={shopTimezone()} />
+              </li>
+            ) : null}
+          </ul>
         </div>
       </section>
 
