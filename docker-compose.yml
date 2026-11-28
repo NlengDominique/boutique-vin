@@ -28,7 +28,9 @@ services:
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Définissez PAYLOAD_SECRET dans .env}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
     ports:
-      - '127.0.0.1:3000:3000'
+      # Par défaut, accessible seulement depuis le serveur (derrière Nginx).
+      # Sans Nginx : APP_BIND=0.0.0.0 et APP_PORT=<port libre> dans .env.
+      - '${APP_BIND:-127.0.0.1}:${APP_PORT:-3000}:3000'
     volumes:
       - media:/app/media
 

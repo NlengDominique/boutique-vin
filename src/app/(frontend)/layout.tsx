@@ -18,7 +18,6 @@ import { FloatingContact } from '@/components/FloatingContact'
 import { phoneList } from '@/lib/phone'
 import React from 'react'
 
-
 export const dynamic = 'force-dynamic'
 
 const AGE_SCRIPT = String.raw`try{if(/(?:^|;\s*)age_ok=1/.test(document.cookie))document.documentElement.dataset.age='ok'}catch(e){}`
@@ -43,7 +42,12 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export const viewport: Viewport = { themeColor: '#22080F' }
+export const viewport: Viewport = {
+  themeColor: '#22080F',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+}
 
 const links = [
   { href: '/vins', label: 'La cave' },

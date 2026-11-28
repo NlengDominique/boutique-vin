@@ -54,6 +54,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
 html.no-scroll {
@@ -68,6 +69,8 @@ body {
   font-size: var(--step-0);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* aucun défilement horizontal parasite */
+  overflow-wrap: break-word;
 }
 
 img {
@@ -135,7 +138,8 @@ p {
 .wrap {
   max-width: var(--wrap);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left))
+    max(var(--gutter), env(safe-area-inset-right));
 }
 
 .pre {
@@ -2179,4 +2183,223 @@ html[data-age='ok'] .agegate {
 }
 .fcontact a {
   overflow-wrap: anywhere;
+}
+
+/* ==================================================================
+   Affinements responsive
+   Zones sûres (encoche), petits écrans, paysage, tactile, grands écrans.
+=================================================================== */
+
+/* ---------- Tactile : pas de survol « collé » ---------- */
+@media (hover: none) {
+  .card:hover .product-image {
+    transform: none;
+  }
+  .card:hover .card__media {
+    border-color: var(--line);
+  }
+  .crow:hover .crow__name {
+    transform: none;
+  }
+  .site-nav a:hover::after {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- Menu mobile : défile si l'écran est court ---------- */
+.mmenu {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+}
+.mmenu a {
+  font-size: clamp(1.5rem, 7vw, 2rem);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- Pied fixe et bouton flottant : zones sûres ---------- */
+.fab {
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+}
+.call-menu {
+  max-width: calc(100vw - 2rem);
+}
+
+/* ---------- Contrôle de l'âge : écrans courts ---------- */
+.agegate {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  place-items: safe center;
+  padding-block: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-bottom));
+}
+@media (max-height: 560px) {
+  .agegate__shop {
+    margin-bottom: 16px;
+  }
+  .agegate__card {
+    padding-block: 0.75rem;
+  }
+  .agegate h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Galerie : les miniatures défilent ---------- */
+.gallery__thumbs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.gallery__thumbs::-webkit-scrollbar {
+  display: none;
+}
+.gallery__thumbs button {
+  flex: none;
+}
+
+/* ---------- Fiche produit ---------- */
+.product__title {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.order__offer-name {
+  min-width: 0;
+}
+
+/* ---------- Tablette et en dessous ---------- */
+@media (max-width: 900px) {
+  .shead--row {
+    flex-wrap: wrap;
+  }
+  .wa-band__inner > .btn {
+    width: 100%;
+  }
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+  /* Le bouton flottant ne masque plus la fin du pied de page. */
+  .site-footer__legal {
+    padding-bottom: calc(1.75rem + 72px + env(safe-area-inset-bottom));
+  }
+  .site-footer__copy {
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  /* Panier : nom, puis quantité · total · retirer sur une ligne. */
+  .cart__line {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .cart__sum {
+    min-width: 0;
+  }
+
+  /* Fiche produit */
+  .specs {
+    column-gap: 1.5rem;
+  }
+  .order__subtotal {
+    margin-left: 0;
+    width: 100%;
+  }
+  .events__item h3 {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Tri et filtres : champs pleine largeur, faciles à toucher. */
+  .refine {
+    gap: 12px;
+  }
+  .refine__field {
+    flex: 1 1 100%;
+  }
+  .refine__field--price {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 0;
+  }
+  .refine__field select,
+  .refine__field input,
+  .refine__field--price input {
+    width: 100%;
+  }
+  .refine__actions {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  /* En-tête : le nom passe sur deux lignes au lieu d'être coupé. */
+  .brand .wordmark {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.15;
+  }
+  .hero__inner {
+    padding-block: 48px;
+  }
+  .ccard {
+    padding: 20px;
+  }
+  .contact__number {
+    font-size: 1.375rem;
+  }
+  .map__frame {
+    height: 240px;
+  }
+  .hours li {
+    gap: 0.5rem;
+  }
+  .call-menu {
+    min-width: min(13rem, calc(100vw - 2rem));
+  }
+}
+
+/* Très petits écrans (≤ 360 px) */
+@media (max-width: 360px) {
+  :root {
+    --gutter: 0.875rem;
+  }
+  .brand .wordmark {
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+  }
+  .grid {
+    gap: 1.5rem 0.75rem;
+  }
+  .card__title {
+    font-size: 1.125rem;
+  }
+  .card__prices li {
+    flex-direction: column;
+    gap: 0;
+  }
+  .qty input {
+    width: 44px;
+  }
+}
+
+/* Paysage sur téléphone : le hero ne dépasse pas l'écran. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero--photo,
+  .hero {
+    min-height: 0;
+  }
+  .hero__inner {
+    padding-block: 32px;
+  }
+}
+
+/* Grands écrans : on garde de la respiration sans étirer le contenu. */
+@media (min-width: 1600px) {
+  :root {
+    --wrap: 1400px;
+  }
 }
