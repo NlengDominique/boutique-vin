@@ -476,13 +476,27 @@ p {
   position: absolute;
   inset: 0;
   z-index: 1;
+  /* Voile léger, concentré derrière le texte : la photo reste claire sur la droite. */
   background: linear-gradient(
     90deg,
-    rgba(34, 8, 15, 0.94) 0%,
-    rgba(34, 8, 15, 0.82) 40%,
-    rgba(34, 8, 15, 0.35) 75%,
-    rgba(34, 8, 15, 0.2) 100%
+    rgba(34, 8, 15, 0.72) 0%,
+    rgba(34, 8, 15, 0.5) 30%,
+    rgba(34, 8, 15, 0.12) 55%,
+    rgba(34, 8, 15, 0) 75%
   );
+}
+.hero--photo .hero__title,
+.hero--photo .hero__lead {
+  text-shadow: 0 1px 14px rgba(20, 4, 9, 0.55);
+}
+.btn--hero-wa {
+  background: rgba(34, 8, 15, 0.55);
+  backdrop-filter: blur(4px);
+  color: var(--paper);
+  border-color: rgba(227, 203, 143, 0.7);
+}
+.btn--hero-wa:hover {
+  background: rgba(34, 8, 15, 0.75);
 }
 .hero__inner {
   position: relative;
@@ -497,11 +511,18 @@ p {
   .hero__inner {
     padding-block: 64px;
   }
+  /* Mobile : la photo occupe le haut, le texte se pose sur un dégradé en bas. */
   .hero--photo {
-    min-height: 0;
+    min-height: min(80svh, 620px);
+    align-items: flex-end;
   }
   .hero--photo::before {
-    background: rgba(34, 8, 15, 0.78);
+    background: linear-gradient(
+      180deg,
+      rgba(34, 8, 15, 0.05) 0%,
+      rgba(34, 8, 15, 0.25) 35%,
+      rgba(34, 8, 15, 0.88) 100%
+    );
   }
 }
 

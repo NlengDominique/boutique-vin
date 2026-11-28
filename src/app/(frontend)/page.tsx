@@ -58,6 +58,15 @@ export default async function Home() {
               <Link className="btn btn--gold" href="/vins">
                 Découvrir la cave
               </Link>
+              <a
+                className="btn btn--ghost-light btn--hero-wa"
+                href={waLink(s.whatsapp, 'Bonjour, ')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon />
+                Nous contacter sur WhatsApp
+              </a>
             </div>
           </div>
         </div>

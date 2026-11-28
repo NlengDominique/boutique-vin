@@ -5,7 +5,7 @@
 export async function bust(...tags: string[]) {
   try {
     const { revalidateTag } = await import('next/cache')
-    for (const t of tags) revalidateTag(t, 'max')
+    for (const t of tags) revalidateTag(t, { expire: 0 })
   } catch {
     /* hors contexte Next.js */
   }

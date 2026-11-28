@@ -170,7 +170,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
             <div>
               <h2>Horaires</h2>
-              <OpenNow hours={s.hours ?? []} timeZone={shopTimezone()} />
               <ul className="hours">
                 {s.hours?.map((h) => (
                   <li key={h.id}>
