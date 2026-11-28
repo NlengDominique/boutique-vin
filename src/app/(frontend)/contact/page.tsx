@@ -4,6 +4,7 @@ import { waLink } from '@/lib/whatsapp'
 import { WhatsAppIcon } from '@/components/WhatsAppIcon'
 import { OpenNow } from '@/components/OpenNow'
 import { shopTimezone } from '@/lib/site'
+import { phoneList } from '@/lib/phone'
 
 export const metadata: Metadata = { title: 'Contact' }
 
@@ -70,13 +71,13 @@ export default async function Contact() {
             <Icon d={PIN} />
             <h2>Adresse</h2>
             <p className="pre">{s.address}</p>
-            {s.phone ? (
-              <p>
-                <a className="link" href={`tel:${s.phone.replace(/\s/g, '')}`}>
-                  {s.phone}
+            {phoneList(s.phones).map((ph) => (
+              <p key={ph.href}>
+                <a className="link" href={ph.href}>
+                  {ph.display}
                 </a>
               </p>
-            ) : null}
+            ))}
             {s.email ? (
               <p>
                 <a className="link" href={`mailto:${s.email}`}>

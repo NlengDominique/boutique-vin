@@ -14,7 +14,8 @@ import { MobileMenu } from '@/components/MobileMenu'
 import { Wordmark } from '@/components/Wordmark'
 import { RevealObserver } from '@/components/RevealObserver'
 import { CartLink } from '@/components/CartLink'
-import { WhatsAppFloat } from '@/components/WhatsAppFloat'
+import { FloatingContact } from '@/components/FloatingContact'
+import { phoneList } from '@/lib/phone'
 import React from 'react'
 
 
@@ -52,6 +53,7 @@ const links = [
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const s = await getSettings()
+  const phones = phoneList(s.phones)
 
   return (
     <html lang="fr" suppressHydrationWarning>
@@ -93,7 +95,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
         <main id="contenu">{children}</main>
 
-        <WhatsAppFloat href={waLink(s.whatsapp, 'Bonjour, ')} />
+        <FloatingContact whatsappHref={waLink(s.whatsapp, 'Bonjour, ')} phones={phones} />
 
         <footer className="site-footer">
           <div className="wrap site-footer__grid">
@@ -138,9 +140,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                     </a>
                   </li>
                 ) : null}
-                {s.phone ? (
-                  <li>
-                    <a href={`tel:+${s.phone.replace(/\D/g, '')}`}>
+                {phones.map((ph) => (
+                  <li key={ph.href}>
+                    <a href={ph.href}>
                       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                         <path
                           d="M6.6 3.5l2.4 5-1.9 1.5a11 11 0 0 0 5.3 5.3l1.5-1.9 5 2.4-.6 3a2 2 0 0 1-2 1.6A16 16 0 0 1 3 5.6a2 2 0 0 1 1.6-2l2-.1z"
@@ -150,10 +152,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                           strokeLinejoin="round"
                         />
                       </svg>
-                      {s.phone}
+                      {ph.display}
                     </a>
                   </li>
-                ) : null}
+                ))}
                 <li>
                   <a
                     className="flink-wa"

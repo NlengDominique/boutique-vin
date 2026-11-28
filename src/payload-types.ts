@@ -510,7 +510,15 @@ export interface Setting {
    * Format international sans + ni espaces. Ex. 237690123456
    */
   whatsapp: string;
-  phone?: string | null;
+  /**
+   * Numéros affichés sur le site et proposés par le bouton d’appel. Le numéro WhatsApp ci-dessus reste distinct.
+   */
+  phones?:
+    | {
+        number: string;
+        id?: string | null;
+      }[]
+    | null;
   email?: string | null;
   address?: string | null;
   mapUrl?: string | null;
@@ -529,6 +537,17 @@ export interface Setting {
       }[]
     | null;
   deliveryNote?: string | null;
+  eventsEnabled?: boolean | null;
+  eventsTitle?: string | null;
+  eventsIntro?: string | null;
+  events?:
+    | {
+        name: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  eventsCta?: string | null;
   legalOwner?: string | null;
   legalId?: string | null;
   legalExtra?: string | null;
@@ -545,7 +564,12 @@ export interface SettingsSelect<T extends boolean = true> {
   intro?: T;
   heroImage?: T;
   whatsapp?: T;
-  phone?: T;
+  phones?:
+    | T
+    | {
+        number?: T;
+        id?: T;
+      };
   email?: T;
   address?: T;
   mapUrl?: T;
@@ -564,6 +588,17 @@ export interface SettingsSelect<T extends boolean = true> {
         id?: T;
       };
   deliveryNote?: T;
+  eventsEnabled?: T;
+  eventsTitle?: T;
+  eventsIntro?: T;
+  events?:
+    | T
+    | {
+        name?: T;
+        text?: T;
+        id?: T;
+      };
+  eventsCta?: T;
   legalOwner?: T;
   legalId?: T;
   legalExtra?: T;

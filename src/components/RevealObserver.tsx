@@ -8,6 +8,8 @@ const TARGETS = [
   '.shead',
   '.carousel__item',
   '.cellar__list li',
+  '.events__item',
+  '.events__actions',
   '.wa-band__inner',
   '.grid > .card',
   '.ccard',

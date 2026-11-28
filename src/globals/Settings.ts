@@ -1,5 +1,6 @@
 import { revalidateHooks } from '../lib/revalidate'
 import type { GlobalConfig } from 'payload'
+import { EVENTS_DEFAULTS } from '../lib/events'
 
 export const Settings: GlobalConfig = {
   slug: 'settings',
@@ -66,10 +67,28 @@ export const Settings: GlobalConfig = {
                   : 'Chiffres uniquement, avec l’indicatif pays (ex. 237690123456).',
             },
             {
-              name: 'phone',
-              label: 'Téléphone affiché',
-              type: 'text',
-              defaultValue: '+237 6 98 20 32 41',
+              name: 'phones',
+              label: 'Numéros de téléphone (appels)',
+              type: 'array',
+              labels: { singular: 'Numéro', plural: 'Numéros' },
+              admin: {
+                description:
+                  'Numéros affichés sur le site et proposés par le bouton d’appel. Le numéro WhatsApp ci-dessus reste distinct.',
+              },
+              defaultValue: [{ number: '+237 6 98 20 32 41' }],
+              fields: [
+                {
+                  name: 'number',
+                  label: 'Numéro',
+                  type: 'text',
+                  required: true,
+                  admin: { placeholder: '+237 6 90 12 34 56' },
+                  validate: (v: string | null | undefined) =>
+                    !v || /^\+?[\d\s().-]{8,20}$/.test(v)
+                      ? true
+                      : 'Numéro invalide (chiffres, espaces et « + » uniquement).',
+                },
+              ],
             },
             { name: 'email', label: 'E-mail', type: 'email' },
             {
@@ -128,6 +147,51 @@ export const Settings: GlobalConfig = {
               type: 'textarea',
               defaultValue:
                 'Livraison le jour même pour toute commande confirmée avant 17 h. Paiement en espèces ou Mobile Money à la réception.',
+            },
+          ],
+        },
+        {
+          label: 'Cérémonies',
+          fields: [
+            {
+              name: 'eventsEnabled',
+              label: 'Afficher la section sur l’accueil',
+              type: 'checkbox',
+              defaultValue: true,
+            },
+            {
+              name: 'eventsTitle',
+              label: 'Titre',
+              type: 'text',
+              defaultValue: 'Vos cérémonies, notre cave',
+            },
+            {
+              name: 'eventsIntro',
+              label: 'Texte de présentation',
+              type: 'textarea',
+              defaultValue: EVENTS_DEFAULTS.intro,
+            },
+            {
+              name: 'events',
+              label: 'Types d’événements',
+              type: 'array',
+              labels: { singular: 'Événement', plural: 'Événements' },
+              defaultValue: EVENTS_DEFAULTS.items,
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'name', label: 'Nom', type: 'text', required: true },
+                    { name: 'text', label: 'Courte phrase', type: 'text' },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'eventsCta',
+              label: 'Texte du bouton',
+              type: 'text',
+              defaultValue: 'Demander un devis sur WhatsApp',
             },
           ],
         },

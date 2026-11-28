@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { asMedia, getCategories, getProducts, getSettings, imageUrl } from '@/lib/data'
 import { jsonLd, shopTimezone, siteUrl } from '@/lib/site'
 import { OpenNow } from '@/components/OpenNow'
+import { phoneList } from '@/lib/phone'
 import { waLink } from '@/lib/whatsapp'
 import { WhatsAppIcon } from '@/components/WhatsAppIcon'
 import { ProductCard } from '@/components/ProductCard'
@@ -21,6 +22,9 @@ export default async function Home() {
   // Première phrase des conditions de livraison saisies dans l'admin (ex. « Livraison le jour même… »).
   const delivery =
     s.deliveryNote?.split(/(?<=[.!])\s/)[0]?.replace(/\.$/, '').trim() || 'Livraison à domicile'
+  const phones = phoneList(s.phones)
+  const events = (s.events ?? []).filter((e) => e.name)
+  const showEvents = s.eventsEnabled !== false && events.length > 0
   const store = {
     '@context': 'https://schema.org',
     '@type': 'LiquorStore',
@@ -28,7 +32,7 @@ export default async function Home() {
     url: siteUrl(),
     description: s.intro ?? undefined,
     image: `${siteUrl()}/brand/og.png`,
-    telephone: s.phone || undefined,
+    telephone: phones[0]?.display,
     email: s.email || undefined,
     address: s.address
       ? { '@type': 'PostalAddress', streetAddress: s.address.replace(/\n/g, ', ') }
@@ -172,6 +176,44 @@ export default async function Home() {
                 )
               })}
             </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {showEvents ? (
+        <section className="section events" aria-labelledby="events-title">
+          <div className="wrap">
+            <header className="shead">
+              <h2 id="events-title">{s.eventsTitle || 'Vos cérémonies, notre cave'}</h2>
+              {s.eventsIntro ? <p>{s.eventsIntro}</p> : null}
+            </header>
+            <ul className="events__list">
+              {events.map((e) => (
+                <li key={e.id} className="events__item">
+                  <h3>{e.name}</h3>
+                  {e.text ? <p>{e.text}</p> : null}
+                </li>
+              ))}
+            </ul>
+            <div className="events__actions">
+              <a
+                className="btn btn--wa"
+                href={waLink(
+                  s.whatsapp,
+                  'Bonjour, j’organise une cérémonie et je souhaite des conseils et un devis pour les boissons.\n\nType d’événement : \nNombre d’invités : \nDate : \nLieu de livraison : ',
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon />
+                {s.eventsCta || 'Demander un devis sur WhatsApp'}
+              </a>
+              {phones[0] ? (
+                <a className="link" href={phones[0].href}>
+                  ou appelez le {phones[0].display}
+                </a>
+              ) : null}
+            </div>
           </div>
         </section>
       ) : null}
