@@ -9,11 +9,13 @@ import { ProductCard } from '@/components/ProductCard'
 import { Carousel } from '@/components/Carousel'
 
 export default async function Home() {
-  const [s, categories, featured] = await Promise.all([
+  const [s, allCategories, featured] = await Promise.all([
     getSettings(),
     getCategories(),
     getProducts({ featured: true, limit: 12 }),
   ])
+  // Les catégories sans produit actif ne s'affichent pas sur l'accueil.
+  const categories = allCategories.filter((c) => c.count > 0)
   const selection = featured.length ? featured : await getProducts({ limit: 12 })
   const photo = asMedia(s.heroImage)
   // Photo d'origine (redimensionnée à 1800 px) : les formats « card » et « large » ajoutent des marges crème.

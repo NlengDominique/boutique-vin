@@ -10,7 +10,7 @@ type Search = Promise<{
   tri?: string
   pmin?: string
   pmax?: string
-  page?: string
+  n?: string
 }>
 
 const PAGE_SIZE = 24
@@ -46,7 +46,7 @@ export async function generateMetadata({
     sp.tri ||
     sp.pmin ||
     sp.pmax ||
-    (sp.page && sp.page !== '1')
+    sp.n
   )
   return {
     title: current ? current.name : 'La cave',
@@ -81,9 +81,10 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
     })
   }
 
-  const pages = Math.max(1, Math.ceil(products.length / PAGE_SIZE))
-  const page = Math.min(pages, Math.max(1, Math.floor(num(sp.page) ?? 1)))
-  const shown = products.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+  // « Voir plus » : l'adresse porte le nombre de produits à afficher (?n=48), sans JavaScript.
+  const count = Math.max(PAGE_SIZE, Math.floor(num(sp.n) ?? PAGE_SIZE))
+  const shown = products.slice(0, count)
+  const remaining = products.length - shown.length
 
   const state = {
     categorie: current?.slug ?? undefined,
@@ -91,7 +92,7 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
     tri: sort === 'nom' ? undefined : sort,
     pmin: pmin?.toString(),
     pmax: pmax?.toString(),
-    page: undefined as string | undefined,
+    n: undefined as string | undefined,
   }
   const keep = (extra: Partial<typeof state>) => {
     const p = new URLSearchParams()
@@ -244,12 +245,7 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
         <p className="results" role="status">
           {products.length} produit{products.length > 1 ? 's' : ''}
           {query ? <> pour « {query} »</> : null}
-          {pages > 1 ? (
-            <>
-              {' '}
-              · page {page} sur {pages}
-            </>
-          ) : null}
+          {shown.length < products.length ? <> · {shown.length} affichés</> : null}
           {query ? (
             <>
               {' '}
@@ -279,34 +275,24 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
           </div>
         )}
 
-        {pages > 1 ? (
-          <nav className="pager" aria-label="Pagination">
-            {page > 1 ? (
-              <Link
-                className="btn btn--wa-outline"
-                href={keep({ page: String(page - 1) })}
-                rel="prev"
-              >
-                ← Précédent
-              </Link>
-            ) : (
-              <span />
-            )}
-            <span className="pager__info">
-              Page {page} / {pages}
-            </span>
-            {page < pages ? (
-              <Link
-                className="btn btn--wa-outline"
-                href={keep({ page: String(page + 1) })}
-                rel="next"
-              >
-                Suivant →
-              </Link>
-            ) : (
-              <span />
-            )}
-          </nav>
+        {remaining > 0 ? (
+          <div className="loadmore">
+            <p className="loadmore__info">
+              {shown.length} sur {products.length} produits
+            </p>
+            <Link
+              className="btn btn--wa-outline"
+              href={keep({ n: String(count + PAGE_SIZE) })}
+              scroll={false}
+              rel="nofollow"
+            >
+              Voir plus de bouteilles
+              <span className="loadmore__rest">
+                {' '}
+                ({Math.min(remaining, PAGE_SIZE)} de plus)
+              </span>
+            </Link>
+          </div>
         ) : null}
       </div>
     </>

@@ -2038,16 +2038,24 @@ html[data-age='ok'] .agegate {
 .refine__actions .btn {
   min-height: 44px;
 }
-.pager {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+.loadmore {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
   margin-top: 48px;
 }
-.pager__info {
+.loadmore__info {
+  margin: 0;
   color: var(--muted);
+  font-size: var(--step--1);
   font-variant-numeric: tabular-nums;
+}
+.loadmore .btn {
+  min-width: min(100%, 20rem);
+}
+.loadmore__rest {
+  color: var(--muted);
+  font-weight: 400;
 }
 .related {
   background: var(--parchment);
