@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { getSettings } from '@/lib/data'
 import { waLink } from '@/lib/whatsapp'
 import { WhatsAppIcon } from '@/components/WhatsAppIcon'
+import { OpenNow } from '@/components/OpenNow'
+import { shopTimezone } from '@/lib/site'
 
 export const metadata: Metadata = { title: 'Contact' }
 
@@ -95,6 +97,7 @@ export default async function Contact() {
             <section className="ccard">
               <Icon d={CLOCK} />
               <h2>Horaires</h2>
+              <OpenNow hours={s.hours} timeZone={shopTimezone()} />
               <ul className="hours">
                 {s.hours.map((h) => (
                   <li key={h.id}>
@@ -106,7 +109,7 @@ export default async function Contact() {
             </section>
           ) : null}
 
-          <section className="ccard">
+          <section className="ccard" id="livraison">
             <Icon d={TRUCK} />
             <h2>Livraison</h2>
             {s.delivery?.length ? (

@@ -1,4 +1,5 @@
 import path from 'path'
+import { revalidateHooks } from '../lib/revalidate'
 import type { CollectionConfig } from 'payload'
 
 export const Media: CollectionConfig = {
@@ -9,6 +10,7 @@ export const Media: CollectionConfig = {
     group: 'Catalogue',
     hideAPIURL: true,
   },
+  hooks: revalidateHooks('catalog', 'settings'),
   access: {
     read: () => true,
   },

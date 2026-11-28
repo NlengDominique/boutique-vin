@@ -26,8 +26,10 @@ export function RevealObserver() {
       !('IntersectionObserver' in window)
     )
       return
+    // Les blocs déjà visibles au chargement restent affichés : pas de disparition puis réapparition.
+    const vh = window.innerHeight
     const els = Array.from(document.querySelectorAll<HTMLElement>(TARGETS.join(','))).filter(
-      (el) => !el.classList.contains('is-in'),
+      (el) => !el.classList.contains('is-in') && el.getBoundingClientRect().top > vh * 0.92,
     )
     // Petit décalage entre voisins d'une même rangée, plafonné.
     for (const el of els) {

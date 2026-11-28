@@ -1,3 +1,4 @@
+import { revalidateHooks } from '../lib/revalidate'
 import type { CollectionConfig } from 'payload'
 import { slugify } from '../lib/slugify'
 
@@ -12,6 +13,7 @@ export const Categories: CollectionConfig = {
     hideAPIURL: true,
   },
   defaultSort: 'order',
+  hooks: revalidateHooks('catalog'),
   access: { read: () => true },
   fields: [
     { name: 'name', label: 'Nom', type: 'text', required: true },

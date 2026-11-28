@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { asCategory, asMedia, getProduct, getSettings, imageUrl } from '@/lib/data'
+import { asCategory, asMedia, getProduct, getProducts, getSettings, imageUrl } from '@/lib/data'
+import { jsonLd, siteUrl } from '@/lib/site'
+import { offers } from '@/lib/format'
+import { ProductCard } from '@/components/ProductCard'
 import type { Media } from '@/payload-types'
 import { Gallery } from '@/components/Gallery'
 import { OrderPanel } from '@/components/OrderPanel'
@@ -16,6 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: [p.name, p.vintage].filter(Boolean).join(' '),
     description: p.description?.slice(0, 160),
+    alternates: { canonical: `/vins/${p.slug}` },
     openGraph: img ? { images: [img] } : undefined,
   }
 }
@@ -27,7 +31,34 @@ export default async function ProductPage({ params }: { params: Params }) {
 
   const category = asCategory(p.category)
   const images = (p.images ?? []).map(asMedia).filter(Boolean) as Media[]
-  const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ?? ''
+  const site = siteUrl()
+  const related = category
+    ? (await getProducts({ category: category.id }))
+        .filter((x) => x.id !== p.id && x.availability !== 'sold_out')
+        .slice(0, 4)
+    : []
+  const avail = {
+    in_stock: 'https://schema.org/InStock',
+    on_order: 'https://schema.org/PreOrder',
+    sold_out: 'https://schema.org/OutOfStock',
+  }[p.availability ?? 'in_stock']
+  const structured = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: [p.name, p.vintage].filter(Boolean).join(' '),
+    description: p.description || undefined,
+    sku: p.slug,
+    category: category?.name,
+    image: images.map((m) => `${site}${imageUrl(m, 'large') ?? ''}`),
+    offers: offers(p).map((o) => ({
+      '@type': 'Offer',
+      name: o.label,
+      price: o.price,
+      priceCurrency: 'XAF',
+      availability: avail,
+      url: `${site}/vins/${p.slug}`,
+    })),
+  }
   const details = [
     ['Origine', p.origin],
     ['Millésime', p.vintage],
@@ -46,6 +77,8 @@ export default async function ProductPage({ params }: { params: Params }) {
               <Link href={`/vins?categorie=${category.slug}`}>{category.name}</Link>
             </>
           ) : null}
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{p.name}</span>
         </nav>
 
         <div className="product__grid">
@@ -70,14 +103,26 @@ export default async function ProductPage({ params }: { params: Params }) {
 
             {p.description ? <p className="product__desc">{p.description}</p> : null}
 
-            <OrderPanel
-              product={p}
-              whatsapp={s.whatsapp}
-              url={site ? `${site}/vins/${p.slug}` : ''}
-            />
+            <OrderPanel product={p} whatsapp={s.whatsapp} url={`${site}/vins/${p.slug}`} />
           </div>
         </div>
       </div>
+
+      {related.length ? (
+        <section className="section related" aria-labelledby="related-title">
+          <div className="wrap">
+            <header className="shead">
+              <h2 id="related-title">Dans la même catégorie</h2>
+            </header>
+            <div className="grid">
+              {related.map((r) => (
+                <ProductCard key={r.id} product={r} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
     </div>
   )
 }

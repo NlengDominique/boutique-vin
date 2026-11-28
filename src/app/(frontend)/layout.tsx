@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import { cookies } from 'next/headers'
 import Link from 'next/link'
 import '@fontsource-variable/cormorant-garamond/wght.css'
 import '@fontsource-variable/cormorant-garamond/wght-italic.css'
@@ -8,20 +7,28 @@ import '@fontsource-variable/karla/wght.css'
 import './styles.css'
 import { getSettings } from '@/lib/data'
 import { waLink } from '@/lib/whatsapp'
+import { shopTimezone, siteUrl } from '@/lib/site'
 import { AgeGate } from '@/components/AgeGate'
 import { WhatsAppIcon } from '@/components/WhatsAppIcon'
 import { MobileMenu } from '@/components/MobileMenu'
 import { Wordmark } from '@/components/Wordmark'
 import { RevealObserver } from '@/components/RevealObserver'
+import { CartLink } from '@/components/CartLink'
+import { OpenNow } from '@/components/OpenNow'
+import { WhatsAppFloat } from '@/components/WhatsAppFloat'
 
+// Les pages sont rendues à la demande (la base n'est pas jointe au build) ; les lectures de
+// données sont, elles, mises en cache et invalidées par l'administration (voir lib/data.ts).
 export const dynamic = 'force-dynamic'
+
+// Pose `data-age="ok"` avant le premier affichage si l'âge est déjà confirmé : pas de flash.
+const AGE_SCRIPT = `try{if(/(?:^|;\\s*)age_ok=1/.test(document.cookie))document.documentElement.dataset.age='ok'}catch(e){}`
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings()
   return {
-    metadataBase: process.env.NEXT_PUBLIC_SITE_URL
-      ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
-      : undefined,
+    metadataBase: new URL(siteUrl()),
+    alternates: { canonical: './' },
     title: {
       default: s.tagline ? `${s.shopName} — ${s.tagline}` : s.shopName,
       template: `%s — ${s.shopName}`,
@@ -41,15 +48,18 @@ export const viewport: Viewport = { themeColor: '#22080F' }
 
 const links = [
   { href: '/vins', label: 'La cave' },
+  { href: '/contact#livraison', label: 'Livraison' },
   { href: '/contact', label: 'Contact' },
 ]
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [s, jar] = await Promise.all([getSettings(), cookies()])
-  const ageOk = jar.get('age_ok')?.value === '1'
+  const s = await getSettings()
 
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: AGE_SCRIPT }} />
+      </head>
       <body>
         <a className="skip" href="#contenu">
           Aller au contenu
@@ -60,8 +70,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Wordmark name={s.shopName} />
             </Link>
             <nav aria-label="Navigation principale" className="site-nav">
-              <Link href="/vins">La cave</Link>
-              <Link href="/contact">Contact</Link>
+              {links.map((l) => (
+                <Link key={l.href} href={l.href}>
+                  {l.label}
+                </Link>
+              ))}
             </nav>
             <div className="site-header__tools">
               <a
@@ -74,6 +87,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <WhatsAppIcon size={18} />
                 <span className="wabtn__label">WhatsApp</span>
               </a>
+              <CartLink />
               <MobileMenu links={links} />
             </div>
           </div>
@@ -81,15 +95,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
         <main id="contenu">{children}</main>
 
-        <a
-          className="wa-float"
-          href={waLink(s.whatsapp, 'Bonjour, ')}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Écrire sur WhatsApp"
-        >
-          <WhatsAppIcon size={26} />
-        </a>
+        <WhatsAppFloat href={waLink(s.whatsapp, 'Bonjour, ')} />
 
         <footer className="site-footer">
           <div className="wrap site-footer__grid">
@@ -100,7 +106,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div>
               <h2>La cave</h2>
               <ul className="flinks">
-                {links.map((l) => (
+                {[...links, { href: '/panier', label: 'Panier' }].map((l) => (
                   <li key={l.href}>
                     <Link href={l.href}>{l.label}</Link>
                   </li>
@@ -164,6 +170,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
             <div>
               <h2>Horaires</h2>
+              <OpenNow hours={s.hours ?? []} timeZone={shopTimezone()} />
               <ul className="hours">
                 {s.hours?.map((h) => (
                   <li key={h.id}>
@@ -189,7 +196,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </footer>
 
         <RevealObserver />
-        {ageOk ? null : <AgeGate shopName={s.shopName} />}
+        <AgeGate shopName={s.shopName} />
       </body>
     </html>
   )

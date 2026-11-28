@@ -42,7 +42,7 @@ export function Gallery({
           width={m.sizes?.large?.width || m.width || 1100}
           height={m.sizes?.large?.height || m.height || 1375}
           priority
-          sizes="(max-width: 860px) 100vw, 50vw"
+          sizes="(max-width: 880px) 100vw, 50vw"
         />
       </div>
       {images.length > 1 ? (

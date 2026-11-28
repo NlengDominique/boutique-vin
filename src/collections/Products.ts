@@ -1,3 +1,4 @@
+import { revalidateHooks } from '../lib/revalidate'
 import type { CollectionConfig } from 'payload'
 import { slugify } from '../lib/slugify'
 
@@ -13,6 +14,7 @@ export const Products: CollectionConfig = {
     hideAPIURL: true,
   },
   defaultSort: 'name',
+  hooks: revalidateHooks('catalog'),
   access: {
     // Le public ne voit que les produits actifs ; les administrateurs voient tout.
     read: ({ req }) => (req.user ? true : { active: { equals: true } }),

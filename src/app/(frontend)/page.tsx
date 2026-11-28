@@ -1,5 +1,7 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { asMedia, getCategories, getProducts, getSettings, imageUrl } from '@/lib/data'
+import { jsonLd, siteUrl } from '@/lib/site'
 import { waLink } from '@/lib/whatsapp'
 import { WhatsAppIcon } from '@/components/WhatsAppIcon'
 import { ProductCard } from '@/components/ProductCard'
@@ -14,13 +16,36 @@ export default async function Home() {
   const selection = featured.length ? featured : await getProducts({ limit: 12 })
   const photo = asMedia(s.heroImage)
   // Photo d'origine (redimensionnée à 1800 px) : les formats « card » et « large » ajoutent des marges crème.
-  const photoSrc = photo?.url || null
+  const photoSrc = imageUrl(photo)
+  const store = {
+    '@context': 'https://schema.org',
+    '@type': 'LiquorStore',
+    name: s.shopName,
+    url: siteUrl(),
+    description: s.intro ?? undefined,
+    image: `${siteUrl()}/brand/og.png`,
+    telephone: s.phone || undefined,
+    email: s.email || undefined,
+    address: s.address
+      ? { '@type': 'PostalAddress', streetAddress: s.address.replace(/\n/g, ', ') }
+      : undefined,
+    hasMap: s.mapUrl || undefined,
+    priceRange: 'FCFA',
+  }
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(store) }} />
       <section className={photoSrc ? 'hero hero--photo' : 'hero'} aria-labelledby="hero-title">
         {photoSrc ? (
-          <img className="hero__photo" src={photoSrc} alt={photo?.alt || ''} fetchPriority="high" />
+          <Image
+            className="hero__photo"
+            src={photoSrc}
+            alt={photo?.alt || ''}
+            fill
+            priority
+            sizes="100vw"
+          />
         ) : null}
         <div className="wrap hero__inner">
           <div className="hero__copy">
@@ -33,15 +58,6 @@ export default async function Home() {
               <Link className="btn btn--gold" href="/vins">
                 Découvrir la cave
               </Link>
-              <a
-                className="btn btn--wa"
-                href={waLink(s.whatsapp, 'Bonjour, ')}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon />
-                Commander sur WhatsApp
-              </a>
             </div>
           </div>
         </div>

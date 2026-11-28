@@ -1,3 +1,4 @@
+import { revalidateHooks } from '../lib/revalidate'
 import type { GlobalConfig } from 'payload'
 
 export const Settings: GlobalConfig = {
@@ -9,6 +10,7 @@ export const Settings: GlobalConfig = {
     hideAPIURL: true,
   },
   access: { read: () => true },
+  hooks: { afterChange: revalidateHooks('settings').afterChange },
   fields: [
     {
       type: 'tabs',
