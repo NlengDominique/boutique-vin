@@ -928,34 +928,22 @@ p {
   min-width: 16px;
   border-bottom: 1.5px dotted rgba(201, 165, 90, 0.5);
 }
-.crow__thumb {
+.crow__arrow {
   flex: none;
-  width: 44px;
-  height: 56px;
-  object-fit: cover;
-  border-radius: var(--r-tag);
-  background: var(--photo);
+  color: var(--gold);
+  transition: transform 0.3s var(--ease);
 }
-.crow__count {
-  flex: none;
-  min-width: 24px;
-  text-align: right;
-  color: var(--muted-light);
-  font-variant-numeric: lining-nums tabular-nums;
+.crow:hover .crow__arrow,
+.crow:focus-visible .crow__arrow {
+  transform: translateX(4px);
 }
 .crow:hover .crow__name,
-.crow:focus-visible .crow__name,
-.crow:hover .crow__count,
-.crow:focus-visible .crow__count {
+.crow:focus-visible .crow__name {
   color: var(--gold-2);
 }
 @media (max-width: 700px) {
   .crow {
     gap: 12px;
-  }
-  .crow__thumb {
-    width: 36px;
-    height: 44px;
   }
 }
 

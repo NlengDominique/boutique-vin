@@ -106,38 +106,34 @@ export default async function Home() {
           <div className="wrap cellar__inner">
             <header className="shead shead--light">
               <h2 id="cellar-title">La cave</h2>
-              <p>
-                {categories.reduce((n, c) => n + c.count, 0)} références, classées par catégorie
-              </p>
+              <p>Choisissez une catégorie pour parcourir la cave.</p>
             </header>
             <ul className="cellar__list">
-              {categories.map((c, i) => {
-                const thumb = imageUrl(c.cover, 'thumb') ?? imageUrl(c.cover, 'card')
-                return (
-                  <li key={c.id} style={{ '--d': `${i * 50}ms` } as React.CSSProperties}>
-                    <Link href={`/vins?categorie=${c.slug}`} className="crow">
-                      <span className="crow__name">{c.name}</span>
-                      <span className="crow__rule" aria-hidden="true" />
-                      {thumb ? (
-                        <img
-                          className="crow__thumb"
-                          src={thumb}
-                          alt=""
-                          width={44}
-                          height={56}
-                          loading="lazy"
-                        />
-                      ) : null}
-                      <span
-                        className="crow__count"
-                        aria-label={`${c.count} référence${c.count > 1 ? 's' : ''}`}
-                      >
-                        {c.count}
-                      </span>
-                    </Link>
-                  </li>
-                )
-              })}
+              {categories.map((c, i) => (
+                <li key={c.id} style={{ '--d': `${i * 50}ms` } as React.CSSProperties}>
+                  <Link href={`/vins?categorie=${c.slug}`} className="crow">
+                    <span className="crow__name">{c.name}</span>
+                    <span className="crow__rule" aria-hidden="true" />
+                    <svg
+                      className="crow__arrow"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M9 5l7 7-7 7"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
