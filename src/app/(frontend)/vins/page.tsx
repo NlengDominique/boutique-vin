@@ -41,13 +41,7 @@ export async function generateMetadata({
   const sp = await searchParams
   const categories = await getCategories()
   const current = categories.find((c) => c.slug === sp.categorie)
-  const filtered = !!(
-    sp.q ||
-    sp.tri ||
-    sp.pmin ||
-    sp.pmax ||
-    sp.n
-  )
+  const filtered = !!(sp.q || sp.tri || sp.pmin || sp.pmax || sp.n)
   return {
     title: current ? current.name : 'La cave',
     description:
@@ -69,8 +63,7 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
   const pmax = num(sp.pmax)
   let products = all.filter(
     (p) =>
-      (pmin === undefined || refPrice(p) >= pmin) &&
-      (pmax === undefined || refPrice(p) <= pmax),
+      (pmin === undefined || refPrice(p) >= pmin) && (pmax === undefined || refPrice(p) <= pmax),
   )
   if (sort !== 'nom') {
     const dir = sort === 'prix-asc' ? 1 : -1
@@ -104,7 +97,6 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
 
   const title = current?.name ?? 'La cave'
   const lead = current?.description ?? 'Vins, champagnes et liqueurs de la boutique'
-  const total = categories.reduce((n, c) => n + c.count, 0)
 
   return (
     <>
@@ -174,7 +166,7 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
               href={keep({ categorie: undefined })}
               aria-current={!current ? 'page' : undefined}
             >
-              Tout <span>{total}</span>
+              Tout
             </Link>
             {categories.map((c) => (
               <Link
@@ -182,7 +174,7 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
                 href={keep({ categorie: c.slug ?? undefined })}
                 aria-current={current?.id === c.id ? 'page' : undefined}
               >
-                {c.name} <span>{c.count}</span>
+                {c.name}
               </Link>
             ))}
           </nav>
@@ -242,19 +234,14 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
           </div>
         </form>
 
-        <p className="results" role="status">
-          {products.length} produit{products.length > 1 ? 's' : ''}
-          {query ? <> pour « {query} »</> : null}
-          {shown.length < products.length ? <> · {shown.length} affichés</> : null}
-          {query ? (
-            <>
-              {' '}
-              <Link className="link" href={keep({ q: undefined })}>
-                Effacer la recherche
-              </Link>
-            </>
-          ) : null}
-        </p>
+        {query ? (
+          <p className="results" role="status">
+            {products.length} produit{products.length > 1 ? 's' : ''} pour « {query} »{' '}
+            <Link className="link" href={keep({ q: undefined })}>
+              Effacer la recherche
+            </Link>
+          </p>
+        ) : null}
 
         {shown.length ? (
           <div className="grid">
@@ -277,9 +264,6 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
 
         {remaining > 0 ? (
           <div className="loadmore">
-            <p className="loadmore__info">
-              {shown.length} sur {products.length} produits
-            </p>
             <Link
               className="btn btn--wa-outline"
               href={keep({ n: String(count + PAGE_SIZE) })}
@@ -287,10 +271,6 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
               rel="nofollow"
             >
               Voir plus de bouteilles
-              <span className="loadmore__rest">
-                {' '}
-                ({Math.min(remaining, PAGE_SIZE)} de plus)
-              </span>
             </Link>
           </div>
         ) : null}
