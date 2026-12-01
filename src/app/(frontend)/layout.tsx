@@ -28,8 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl()),
     alternates: { canonical: './' },
     title: {
-      default: s.tagline ? `${s.shopName} — ${s.tagline}` : s.shopName,
-      template: `%s — ${s.shopName}`,
+      default: s.tagline ? `${s.shopName} | ${s.tagline}` : s.shopName,
+      template: `%s | ${s.shopName}`,
     },
     description: s.intro ?? undefined,
     openGraph: {

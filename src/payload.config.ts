@@ -22,7 +22,7 @@ export default buildConfig({
     dateFormat: 'dd/MM/yyyy HH:mm',
     importMap: { baseDir: path.resolve(dirname) },
     meta: {
-      titleSuffix: '— Administration',
+      titleSuffix: '| Administration',
       description: 'Espace de gestion de la boutique',
       icons: [{ rel: 'icon', type: 'image/png', url: '/icon.png' }],
       defaultOGImageType: 'off',
