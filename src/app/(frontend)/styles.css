@@ -2017,7 +2017,7 @@ html[data-age='ok'] .agegate {
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px 16px;
-  margin-top: 16px;
+  margin-block: 16px 1.75rem;
 }
 .refine__field {
   display: grid;
