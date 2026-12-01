@@ -21,7 +21,10 @@ export const Categories: CollectionConfig = {
       name: 'description',
       label: 'Phrase de présentation',
       type: 'textarea',
-      admin: { description: 'Une ou deux phrases affichées en haut de la catégorie.' },
+      admin: {
+        description:
+          'Une courte phrase (environ 60 caractères), affichée sous le nom sur l’accueil et en haut de la catégorie. Exemple : « Pour trinquer et célébrer ».',
+      },
     },
     {
       name: 'order',

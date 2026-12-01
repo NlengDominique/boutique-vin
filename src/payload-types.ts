@@ -170,7 +170,7 @@ export interface Category {
   id: number;
   name: string;
   /**
-   * Une ou deux phrases affichées en haut de la catégorie.
+   * Une courte phrase (environ 60 caractères), affichée sous le nom sur l’accueil et en haut de la catégorie. Exemple : « Pour trinquer et célébrer ».
    */
   description?: string | null;
   /**
