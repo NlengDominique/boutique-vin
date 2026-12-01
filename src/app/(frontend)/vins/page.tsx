@@ -236,7 +236,7 @@ export default async function Catalogue({ searchParams }: { searchParams: Search
 
         {query ? (
           <p className="results" role="status">
-            {products.length} produit{products.length > 1 ? 's' : ''} pour « {query} »{' '}
+            Résultats pour « {query} »{' '}
             <Link className="link" href={keep({ q: undefined })}>
               Effacer la recherche
             </Link>
